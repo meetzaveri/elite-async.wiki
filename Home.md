@@ -44,7 +44,7 @@ Returns a **resultant array consisting of values in `array`** which pass truth t
 Parameters -
 * `array` (Required) - An array as a data structure to iterate through test values
 * `repetitorfn` (Requried) - A truth test function(async function) to signal boolean flag. Should be invoked with (item,callback)
-* `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with `(err,results)` as `err !== null` , then contains error data/message or if `err === null` then else `results` contains a resultant array of values that passed truth test
+* `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with `(err,results)` and if `err !== null` , then contains error data/message or else `err === null` then else `results` contains a resultant array of values that passed truth test
 
 Example -
 ```js
