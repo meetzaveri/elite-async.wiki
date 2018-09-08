@@ -1,0 +1,15 @@
+# Welcome to the elite-async wiki!
+
+This Wiki contains documentation for elite-async control flow methods.
+
+### `every()`
+Overview - `every(array,repetitorfn,callback)`
+
+Signals `true` if every element in `array` passes truth test in `repititorfn` function or if `false` value is signaled then it will terminate the flow hence not iterating through the remaining elements in an array. 
+
+At the completion of iteration through all values, the helper `callback` function is to mock through the flow with end result as per condition mentioned that if all elements in array are iterated and yet there is no `false` signal event occured, then the invocation `(err,results)` will have `results` as final array and `err` as null. Or else if `false` signal occured then it will terminate and return to this final callback and `err` will contain error message and `results` will be null. 
+
+Parameters -
+* `array` (Required) - An array as a data structure to iterate through test values
+* `repetitorfn` (Requried) - A truth test function(async function) to signal boolean flag. Should be invoked with (item,callback)
+* `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with (err,result) and if `err` is not equal to `null` then the flow was terminated(due to `repetitorfn` returning false flag ) else success(viceversa).
