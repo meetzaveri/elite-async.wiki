@@ -36,7 +36,7 @@ every(
 );
 ```
 
-### 2 `filter()`
+### 2. `filter()`
 Overview - `filter(array,repetitorfn,callback)`
 
 Returns a **resultant array consisting of values in `array`** which pass truth test in `repetitorfn`. You can get resultant array with helper callback provided to mock the flow
@@ -45,3 +45,29 @@ Parameters -
 * `array` (Required) - An array as a data structure to iterate through test values
 * `repetitorfn` (Requried) - A truth test function(async function) to signal boolean flag. Should be invoked with (item,callback)
 * `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with `(err,results)` as `err !== null` , then contains error data/message or if `err === null` then else `results` contains a resultant array of values that passed truth test
+
+Example -
+```js
+filter(
+  ["file1", "file2", "file1"],
+  function(path, callback) {
+    if (path !== "file1") {
+      setTimeout(function() {
+        callback(null, true);
+      }, 1000);
+    } else {
+      setTimeout(function() {
+        var err = "Error occurred";
+        callback(err);
+      }, 1000);
+    }
+  },
+  function(err, result) {
+    if (err) {
+      console.log("err: ", err);
+    } else {
+      console.log("Result : ", result);
+    }
+  }
+);
+```
