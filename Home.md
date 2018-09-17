@@ -220,3 +220,38 @@ Parameters -
 * `repetitorfn` (Requried) - An async function to apply to each item in coll. Invoked with (item, callback). The array index is not passed to the iteratee. 
 * `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with `(err,results)` and if `err !== null` , then contains error data/message or else `err === null` then else `results` contains a resultant array of values that passed truth test.
 
+Example -
+```js
+var openFiles = ["dijkstra", "prims", "kruskal", "bellman-ford"];
+// assuming openFiles is an array of file names
+each(
+  openFiles,
+  function(file, callback) {
+    // Perform operation on file here.
+    console.log("Processing file " + file);
+
+    // Simulating async behaviour with setTimeout
+    setTimeout(function() {
+      if (file.length > 9) {
+        console.log("This file name is too long", file);
+        callback("File name too long");
+      } else {
+        // Do work to process file here
+        console.log("File processed");
+        callback();
+      }
+    }, 2000);
+  },
+  function(err) {
+    // if any of the file processing produced an error, err would equal that error
+    if (err) {
+      // One of the iterations produced an error.
+      // All processing will now stop.
+      console.log("A file(s) failed to process : ", err);
+      return;
+    } else {
+      console.log("All files have been processed successfully");
+    }
+  }
+);
+```
