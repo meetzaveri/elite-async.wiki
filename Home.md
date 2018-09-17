@@ -207,3 +207,16 @@ auto(
   }
 );
 ```
+
+### 5. `each()`
+Overview - `each(tasks,iteratee,callback)`
+
+Applies the function iteratee to each item in `tasks`, in parallel. The `repetitorfn` is called with an item from the list, and a callback for when it has finished. If the `repetitorfn` passes an error to its callback, the main callback (for the each function) is immediately called with the error.
+
+Note, that since this function applies iteratee to each item in parallel, there is no guarantee that the iteratee functions will complete in order.
+
+Parameters -
+* `tasks` (Required) - An object as a data structure with **key** describing function name and **value** with actual function.
+* `repetitorfn` (Requried) - An async function to apply to each item in coll. Invoked with (item, callback). The array index is not passed to the iteratee. 
+* `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with `(err,results)` and if `err !== null` , then contains error data/message or else `err === null` then else `results` contains a resultant array of values that passed truth test.
+
