@@ -209,9 +209,9 @@ auto(
 ```
 
 ### 5. `each()`
-Overview - `each(tasks,iteratee,callback)`
+Overview - `each(tasks,repetitorfn,callback)`
 
-Applies the function iteratee to each item in `tasks`, in parallel. The `repetitorfn` is called with an item from the list, and a callback for when it has finished. If the `repetitorfn` passes an error to its callback, the main callback (for the each function) is immediately called with the error.
+Applies the function iteratee(repetitorfn) to each item in `tasks`, in parallel. The `repetitorfn` is called with an item from the list, and a callback for when it has finished. If the `repetitorfn` passes an error to its callback, the main callback (for the each function) is immediately called with the error.
 
 Note, that since this function applies iteratee to each item in parallel, there is no guarantee that the iteratee functions will complete in order.
 
