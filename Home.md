@@ -98,7 +98,7 @@ If callback is invoked with `(err,null)` then it will terminate the operation th
 
 Parameters -
 * `array` (Required) - An array as a data structure to iterate through functions
-* `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with `(err,results)` and if `err !== null` , then contains error data/message or else `err === null` then else `results` contains a resultant array of values that passed truth test
+* `callback` (Required) - Callback to receive resultant error and result(s) at the end of the operation. 
 
 Example -
 ```js
@@ -139,7 +139,7 @@ waterfall(
     if (err) {
       console.log("err === ", err);
     } else {
-      console.log("Return");
+      console.log("Return nothing. Execution successful");
     }
   }
 );
