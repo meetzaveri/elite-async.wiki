@@ -44,7 +44,7 @@ Returns a **resultant array consisting of values in `array`** which pass truth t
 Parameters -
 * `array` (Required) - An array as a data structure to iterate through test values
 * `repetitorfn` (Requried) - A truth test function(async function) to signal boolean flag. Should be invoked with (item,callback)
-* `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with `(err,results)` and if `err !== null` , then contains error data/message or else `err === null` then else `results` contains a resultant array of values that passed truth test
+* `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with `(err,results)` and if `err !== null` , then contains error data/message or else `err === null` then else `results` contains a resultant array of values that passed truth test.
 
 Example -
 ```js
@@ -67,6 +67,79 @@ filter(
       console.log("err: ", err);
     } else {
       console.log("Result : ", result);
+    }
+  }
+);
+```
+
+
+### 3. `waterfall()`
+Overview - `waterfall(array,callback)`
+
+Executes functions stored in `array` in series manner, **each one passing their end results to another one.**
+
+Functions should be pattern of like this example -
+
+```js
+function(arg, callback) {
+      console.log("Use prevData 1", arg);
+      var caption = "works 0";
+      if (arg === "yes") {
+        callback(null, caption); // passing caption as end result (i.e. this function's) to next function
+      } else {
+        console.log("arg else", arg);
+        var err = "Some error occured in fn.1";
+        callback(err, null); // passing error(err) and null as second parameter to terminate whole series
+      }
+    }
+```
+
+If callback is invoked with `(err,null)` then it will terminate the operation there immediately. You can catch resultant error at final `callback` which will be end mock of the flow.
+
+Parameters -
+* `array` (Required) - An array as a data structure to iterate through functions
+* `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with `(err,results)` and if `err !== null` , then contains error data/message or else `err === null` then else `results` contains a resultant array of values that passed truth test
+
+Example -
+```js
+waterfall(
+  [
+    function(callback) {
+      callback(null, "yess");
+    },
+    function(arg, callback) {
+      console.log("Use prevData 1", arg);
+      var caption = "works 0";
+      if (arg === "yes") {
+        callback(null, caption);
+      } else {
+        console.log("arg else", arg);
+        var err = "Some error occured in fn.2";
+        callback(err, null);
+      }
+    },
+    function(caption, callback) {
+      console.log("Use prevData 2", caption);
+      var caption = false;
+      callback(null, caption);
+    },
+    function(bool, callback) {
+      if (bool) {
+        console.log("Use prevData 3", bool);
+        var caption = " works 2!";
+        callback(null, caption);
+      } else {
+        var err = "Some error occured in fn.3";
+        callback(err, null);
+      }
+    }
+  ],
+  function(err, results) {
+    console.log(err, results);
+    if (err) {
+      console.log("err === ", err);
+    } else {
+      console.log("Return");
     }
   }
 );
