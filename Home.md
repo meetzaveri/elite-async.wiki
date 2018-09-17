@@ -144,3 +144,66 @@ waterfall(
   }
 );
 ```
+
+### 4. `auto()`
+Overview - `auto(tasks,callback)`
+
+Determines the best order for running the AsyncFunctions in tasks, based on their requirements. Each function can optionally depend on other functions being completed first, and each function is run as soon as its requirements are satisfied.
+
+If a function is dependent on one or more, express it like `fn3 : ['fn1','fn2',function(results,callback){ // results of fn1 and fn2 }]`.
+
+If not, then simply express it as `fn1 : function(cb){ cb(null,'dataToPass')}`.
+
+To write function's name as a key in object
+
+Parameters -
+* `tasks` (Required) - An object as a data structure with **key** describing function name and **value** with actual function.
+* `callback` (Required) - Callback to possess end result and can **mock** the flow. Invoked with `(err,results)` and if `err !== null` , then contains error data/message or else `err === null` then else `results` contains a resultant array of values that passed truth test.
+
+Example -
+```js
+auto(
+  {
+    get_data: function(callback) {
+      console.log("in get_data");
+      // async code to get some data
+
+      setTimeout(function() {
+        callback(null, "data", "converted to array");
+      }, 3000);
+    },
+    make_folder: function(callback) {
+      console.log("in make_folder");
+      // async code to create a directory to store a file in
+      // this is run at the same time as getting the data
+
+      setTimeout(function() {
+        callback(null, "folder");
+      }, 2000);
+    },
+    write_file: [
+      "get_data",
+      "make_folder",
+      function(results, callback) {
+        console.log("in write_file", JSON.stringify(results));
+        // once there is some data and the directory exists,
+        // write the data to a file in the directory
+        callback(null, "filename");
+      }
+    ],
+    make_file: [
+      "write_file",
+      function(results, callback) {
+        console.log("in make_file", JSON.stringify(results));
+        // once there is some data and the directory exists,
+        // write the data to a file in the directory
+        callback(null, { file: results, email: "user@example.com" });
+      }
+    ]
+  },
+  function(err, results) {
+    console.log("err = ", err);
+    console.log("results = ", results);
+  }
+);
+```
